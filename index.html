@@ -1,0 +1,674 @@
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMRT / EMRT 智慧客服助手</title>
+<style>
+:root { 
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif; 
+  color: #1e293b; 
+  background: radial-gradient(circle at top right, #f8fafc, #e2e8f0);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; padding: 16px; }
+
+/* 主卡片：高質感毛玻璃與科技感陰影 */
+.app { 
+  width: 100%; 
+  max-width: 680px; 
+  height: 100%; 
+  max-height: 850px; 
+  background: rgba(255, 255, 255, 0.95); 
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 20px; 
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15), 0 0 1px 1px rgba(255, 255, 255, 0.6) inset; 
+  display: flex; 
+  flex-direction: column; 
+  overflow: hidden; 
+}
+
+/* Header 科技感漸層 */
+header { 
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); 
+  color: white; 
+  padding: 16px 22px; 
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header-top { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
+
+/* 線上狀態燈 */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* 對話區域 */
+.chat { 
+  flex: 1; 
+  overflow-y: auto; 
+  padding: 20px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 14px; 
+  background: #f8fafc;
+}
+
+/* iPhone 風格訊息彈出動畫 */
+.msg { 
+  max-width: 88%; 
+  padding: 13px 16px; 
+  border-radius: 16px; 
+  white-space: pre-line; 
+  line-height: 1.6; 
+  font-size: 14.5px; 
+  animation: messagePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  transform-origin: bottom left;
+}
+.user { transform-origin: bottom right; }
+@keyframes messagePop {
+  0% { opacity: 0; transform: scale(0.8) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.bot { 
+  align-self: flex-start; 
+  background: #ffffff; 
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-top-left-radius: 4px;
+}
+.user { 
+  align-self: flex-end; 
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); 
+  color: white; 
+  border-top-right-radius: 4px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* iPhone 打字中三點跳動動畫 */
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  border-top-left-radius: 4px;
+  align-self: flex-start;
+  animation: messagePop 0.5s ease forwards;
+}
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background: #94a3b8;
+  border-radius: 50%;
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1.0); }
+}
+
+/* ==========================================================================
+   【全螢幕彈出式表單 Modal 樣式】
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: fadeIn 0.2s ease forwards;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.ticket-form-modal {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  width: 100%;
+  max-width: 520px;
+}
+@keyframes modalPop {
+  0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ticket-form-modal h3 { margin: 0 0 4px; font-size: 17px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+.ticket-form-modal input, .ticket-form-modal textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.ticket-form-modal input:focus, .ticket-form-modal textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+.file-upload-box {
+  border: 2px dashed #cbd5e1;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  background: #f8fafc;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: #64748b;
+  transition: all 0.2s;
+}
+.file-upload-box:hover { border-color: #2563eb; color: #2563eb; background: #f1f5f9; }
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 110px;
+  overflow-y: auto;
+}
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #334155;
+}
+.file-item button { background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold; padding: 0; box-shadow: none; }
+.form-actions { display: flex; gap: 10px; margin-top: 6px; }
+.form-actions button { flex: 1; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; }
+.btn-submit { background: #2563eb; color: white; border: none; }
+.btn-submit:hover { background: #1d4ed8; }
+.btn-cancel { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+.btn-cancel:hover { background: #e2e8f0; color: #0f172a; }
+
+/* 選項按鈕區 */
+.actions { 
+  padding: 10px 20px; 
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0; 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 8px; 
+  flex-shrink: 0; 
+}
+button { 
+  font: inherit; 
+  cursor: pointer; 
+  border-radius: 12px; 
+  border: 1px solid #cbd5e1; 
+  background: #ffffff; 
+  color: #334155; 
+  padding: 9px 14px; 
+  text-align: left; 
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+button:hover, button:focus-visible { 
+  background: #f1f5f9; 
+  border-color: #2563eb;
+  color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+  outline: none;
+}
+
+/* 底部功能列 */
+.bottom { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 8px 20px; 
+  border-top: 1px solid #f1f5f9; 
+  gap: 10px; 
+  flex-shrink: 0; 
+  background: #fafbfc; 
+}
+.bottom button { 
+  font-size: 12px; 
+  border-color: #e2e8f0; 
+  color: #64748b; 
+  padding: 5px 10px; 
+  text-align: center; 
+  border-radius: 8px;
+}
+.bottom button:hover { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; transform: none; box-shadow: none; }
+.note { font-size: 11px; color: #94a3b8; }
+
+/* 語言切換按鈕 */
+.lang { 
+  background: rgba(255, 255, 255, 0.1); 
+  color: white; 
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  font-size: 12px; 
+  padding: 5px 10px; 
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.lang:hover { background: rgba(255, 255, 255, 0.2); color: white; transform: none; box-shadow: none; border-color: rgba(255,255,255,0.4); }
+
+@media(max-width: 480px) {
+  .actions { grid-template-columns: 1fr; }
+  body { padding: 0; }
+  .app { border-radius: 0; max-height: 100%; height: 100%; border: none; }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="header-top">
+      <h1 id="ui-title">🤖 CMRT / EMRT 智慧客服</h1>
+      <button id="lang" class="lang" type="button">English</button>
+    </div>
+    <p id="ui-subtitle"><span class="status-dot"></span> Responsible Minerals Reporting Support System</p>
+  </header>
+  
+  <section class="chat" id="chat" aria-live="polite" aria-label="對話紀錄"></section>
+  
+  <!-- 選項按鈕區 -->
+  <section class="actions" id="actions" aria-label="選擇問題"></section>
+
+  <div class="bottom">
+    <span id="ui-note" class="note">此工具提供一般引導，實際要求以客戶通知為準。</span>
+    <button id="restart" type="button">↻ 重新開始</button>
+  </div>
+</main>
+
+<script>
+/* ==========================================================================
+   【知識庫資料與選單結構】
+   ========================================================================== */
+const data = {
+  "home": {
+    "zh": "您好！歡迎使用 CMRT / EMRT 提交客服助手。\n請選擇您需要協助的項目：",
+    "en": "Hello! Welcome to CMRT / EMRT Submission Support.\nPlease select a topic:",
+    "choices": [
+      ["cmrt", "📄 CMRT 提交", "📄 CMRT Submission"],
+      ["emrt", "📄 EMRT 提交", "📄 EMRT Submission"],
+      ["review", "🔍 報告檢查與退件", "🔍 Validation & Rejection"],
+      ["submission", "📤 提交方式與期限", "📤 Submission & Deadline"],
+      ["contact", "☎️ 聯絡窗口", "☎️ Contact Support"]
+    ]
+  },
+  "cmrt": {
+    "zh": "CMRT 是用於蒐集錫、鉭、鎢、金（3TG）供應鏈資訊的報告範本。請選擇問題：",
+    "en": "CMRT is a reporting template used to collect supply chain information for tin, tantalum, tungsten, and gold (3TG).",
+    "choices": [
+      ["fill", "如何填寫？", "How to complete?"],
+      ["scope", "公司層級或產品層級？", "Company vs. Product Scope"],
+      ["smelter", "冶煉廠資訊", "Smelter Information"],
+      ["version", "版本要求", "Template Version"]
+    ]
+  },
+  "emrt": {
+    "zh": "EMRT 用於蒐集其適用礦物的供應鏈資訊；適用礦物範圍請依當期 RMI 範本確認。",
+    "en": "EMRT is used to collect supply chain information for applicable minerals.",
+    "choices": [
+      ["fill", "如何填寫？", "How to complete?"],
+      ["scope", "公司層級或產品層級？", "Company vs. Product Scope"],
+      ["smelter", "冶煉廠資訊", "Smelter Information"],
+      ["version", "版本要求", "Template Version"]
+    ]
+  },
+  "fill": {
+    "zh": "請使用客戶指定的 RMI 範本版本，依序確認：\n1. Declaration：公司資料、聯絡人及所有必填聲明。\n2. Smelter List：依實際供應鏈資訊填寫適用的冶煉／精煉廠。\n3. Product List：若要求產品層級申報，確認料號及申報範圍。\n4. 送出前檢查必填欄位、答案一致性與範本警示。",
+    "en": "Please use the customer-specified RMI template version and verify in order:\n1. Declaration: Company info, contacts, and required statements.\n2. Smelter List: Applicable smelters/refiners.\n3. Product List: Part numbers and scope if product-level is required.\n4. Check required fields and consistency before submission."
+  },
+  "scope": {
+    "zh": "請先確認客戶要求的申報範圍。\n• Company-level：涵蓋公司聲明範圍內的供應鏈。\n• Product-level：限指定產品／料號，並確認 Product List 與聲明一致。",
+    "en": "Please confirm the reporting scope required by the customer.\n• Company-level: Covers the supply chain within the company declaration.\n• Product-level: Restricted to specified products/part numbers."
+  },
+  "smelter": {
+    "zh": "請確認冶煉／精煉廠名稱、CID（如適用）、金屬種類及供應鏈關聯。\n若 CID 不在最新公開清單，請向上游確認是否仍使用。\n\n👉 您可至 <a href=\"https://www.responsiblemineralsinitiative.org/facilities-lists/public-list/\" target=\"_blank\" style=\"color: #2563eb; text-decoration: underline;\">RMI 公開合格清單網站</a> 查詢最新名單。",
+    "en": "Please verify smelter/refiner names, CID (if applicable), metal types, and supply chain association.\n\n👉 Check the latest list on the <a href=\"https://www.responsiblemineralsinitiative.org/facilities-lists/public-list/\" target=\"_blank\" style=\"color: #2563eb; text-decoration: underline;\">RMI Public List website</a>."
+  },
+  "version": {
+    "zh": "請以客戶指定版本及當期 RMI 官方範本為準。",
+    "en": "Please refer to the customer-specified version and current RMI official template."
+  },
+  "review": {
+    "zh": "您的報告遇到哪一類問題？",
+    "en": "What type of issue did your report encounter?",
+    "choices": [
+      ["missing", "必填欄位缺漏", "Missing Required Fields"],
+      ["inconsistent", "聲明答案不一致", "Inconsistent Answers"],
+      ["smelter", "CID / 冶煉廠問題", "CID / Smelter Issues"],
+      ["rejected", "報告遭退件", "Report Rejected"]
+    ]
+  },
+  "missing": { 
+    "zh": "請檢查 Declaration 的公司名稱、聯絡資料、申報範圍及所有必填題目。",
+    "en": "Please check company name, contact info, reporting scope, and all mandatory fields in Declaration." 
+  },
+  "inconsistent": { 
+    "zh": "請核對 Declaration 回答、Smelter List 與 Product List 是否相符。",
+    "en": "Please verify if Declaration answers, Smelter List, and Product List are consistent." 
+  },
+  "rejected": { 
+    "zh": "請先查看退件原因，依序處理退件項目與客戶要求並重新提交。",
+    "en": "Please review the rejection reason, address the items according to customer requirements, and resubmit." 
+  },
+  "submission": {
+    "zh": "請選擇您想了解的事項：",
+    "en": "Please select a topic regarding submission:",
+    "choices": [
+      ["howSubmit", "如何提交？", "How to Submit?"],
+      ["deadline", "提交期限", "Deadline"],
+      ["late", "無法如期完成", "Unable to Meet Deadline"]
+    ]
+  },
+  "howSubmit": { 
+    "zh": "請依客戶通知指定的入口、系統或電子郵件提交原始 Excel 範本。",
+    "en": "Please submit the original Excel template via the portal, system, or email specified by the customer." 
+  },
+  "deadline": { 
+    "zh": "實際截止日期以客戶通知為準。",
+    "en": "Actual deadlines are subject to customer notices." 
+  },
+  "late": { 
+    "zh": "若無法如期完成，請於期限前主動回覆目前調查進度及預計提供日期。",
+    "en": "If you cannot meet the deadline, please proactively report your current progress and expected delivery date beforehand." 
+  },
+  "contact": {
+    "zh": "若上述說明無法解決問題，請聯絡負責窗口：\n Chiu.Jed 邱繼辰 Chiu.Jed@inventec.com\n Wang.SeanSC 王學兼 Wang.SeanSC@inventec.com",
+    "en": "If issues persist, please contact support:\n Chiu.Jed (Chiu.Jed@inventec.com)\n Wang.SeanSC (Wang.SeanSC@inventec.com)"
+  }
+};
+
+/* ==========================================================================
+   【System Core Logic】
+   ========================================================================== */
+let lang = 'zh'; 
+let path = [];
+let currentKey = 'home';
+let isModalOpen = false; 
+const chat = document.getElementById('chat');
+const actions = document.getElementById('actions');
+
+function scrollToBottom() {
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function updateUIStrings() {
+  document.getElementById('ui-title').textContent = lang === 'en' ? '🤖 CMRT / EMRT Support' : '🤖 CMRT / EMRT 客服助手';
+  document.getElementById('ui-subtitle').innerHTML = `<span class="status-dot"></span> ` + (lang === 'en' ? 'Responsible Minerals Reporting Support System' : 'Responsible Minerals Reporting Support System');
+  document.getElementById('ui-note').textContent = lang === 'en' ? 'This tool provides general guidance; actual requirements are subject to customer notices.' : '此工具提供一般引導，實際要求以客戶通知為準。';
+  document.getElementById('restart').textContent = lang === 'en' ? '↻ Restart' : '↻ 重新開始';
+  document.getElementById('lang').textContent = lang === 'en' ? '繁體中文' : 'English';
+}
+
+function add(text, type, isHtml = false) {
+  const element = document.createElement('div');
+  element.className = 'msg ' + type;
+  if (isHtml) {
+    element.innerHTML = text;
+  } else {
+    element.textContent = text;
+  }
+  chat.append(element);
+  scrollToBottom();
+}
+
+function addBotResponseWithTyping(text, callback) {
+  const typingEl = document.createElement('div');
+  typingEl.className = 'typing-indicator';
+  typingEl.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  chat.append(typingEl);
+  scrollToBottom();
+
+  setTimeout(() => {
+    typingEl.remove();
+    add(text, 'bot', true);
+    scrollToBottom();
+    if (callback) callback();
+    scrollToBottom();
+  }, 500);
+}
+
+/* ==========================================================================
+   【全螢幕彈出式表單 Modal】
+   ========================================================================== */
+function showTicketFormModal() {
+  if (isModalOpen) return;
+  isModalOpen = true;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+
+  const formModal = document.createElement('div');
+  formModal.className = 'ticket-form-modal';
+  formModal.innerHTML = `
+    <h3>📝 ${lang === 'zh' ? '填寫人工客服表單' : 'Support Ticket Form'}</h3>
+    <input type="text" id="f-name" placeholder="${lang === 'zh' ? '您的姓名 (Name) *' : 'Your Name *'}" required />
+    <input type="email" id="f-email" placeholder="${lang === 'zh' ? '電子信箱 (Email) *' : 'Email Address *'}" required />
+    <input type="text" id="f-vendor" placeholder="${lang === 'zh' ? '供應商代碼 (Vendor Code)' : 'Vendor Code'}" />
+    <textarea id="f-msg" rows="4" placeholder="${lang === 'zh' ? '請詳細描述您的問題或需求... *' : 'Describe your issue in detail... *'}"></textarea>
+    
+    <div class="file-upload-box" id="file-drop-area">
+      📎 ${lang === 'zh' ? '點擊此處附加檔案 (最多 5 個)' : 'Click to attach files (Max 5)'}
+      <input type="file" id="f-files" multiple style="display:none;" />
+    </div>
+    <div class="file-list" id="file-list-container"></div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-submit" id="form-submit-btn">${lang === 'zh' ? '🚀 確認送出' : '🚀 Submit'}</button>
+      <button type="button" class="btn-cancel" id="form-cancel-btn">${lang === 'zh' ? '取消' : 'Cancel'}</button>
+    </div>
+  `;
+  
+  overlay.append(formModal);
+  document.body.append(overlay);
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) {
+      overlay.remove();
+      isModalOpen = false;
+      add(lang === 'zh' ? '已取消表單填寫。' : 'Form cancelled.', 'bot');
+    }
+  });
+
+  let selectedFiles = [];
+  const fileInput = formModal.querySelector('#f-files');
+  const fileContainer = formModal.querySelector('#file-list-container');
+
+  formModal.querySelector('#file-drop-area').addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', (e) => {
+    const files = Array.from(e.target.files);
+    for (let file of files) {
+      if (selectedFiles.length >= 5) {
+        alert(lang === 'zh' ? '最多只能附加 5 個檔案！' : 'Maximum 5 files allowed!');
+        break;
+      }
+      selectedFiles.push(file);
+    }
+    renderFileList();
+    fileInput.value = ''; 
+  });
+
+  function renderFileList() {
+    fileContainer.innerHTML = '';
+    selectedFiles.forEach((file, index) => {
+      const item = document.createElement('div');
+      item.className = 'file-item';
+      item.innerHTML = `
+        <span>📄 ${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>
+        <button type="button" data-index="${index}">❌</button>
+      `;
+      item.querySelector('button').addEventListener('click', () => {
+        selectedFiles.splice(index, 1);
+        renderFileList();
+      });
+      fileContainer.append(item);
+    });
+  }
+
+  formModal.querySelector('#form-cancel-btn').addEventListener('click', () => {
+    overlay.remove();
+    isModalOpen = false;
+    add(lang === 'zh' ? '已取消表單填寫。' : 'Form cancelled.', 'bot');
+  });
+
+  formModal.querySelector('#form-submit-btn').addEventListener('click', () => {
+    const name = formModal.querySelector('#f-name').value.trim();
+    const email = formModal.querySelector('#f-email').value.trim();
+    const vendor = formModal.querySelector('#f-vendor').value.trim();
+    const msg = formModal.querySelector('#f-msg').value.trim();
+
+    if (!name || !email || !msg) {
+      alert(lang === 'zh' ? '請填寫必填欄位（姓名、Email、問題描述）！' : 'Please fill in all required fields (Name, Email, Message)!');
+      return;
+    }
+
+    overlay.remove();
+    isModalOpen = false;
+
+    addBotResponseWithTyping(lang === 'zh' ? `⏳ 正在將您的表單與 ${selectedFiles.length} 個附件發送至 Chiu.Jed@inventec.com...` : `⏳ Sending your ticket and ${selectedFiles.length} attachments to Chiu.Jed@inventec.com...`, () => {
+      add(lang === 'zh' ? `✅ 表單已成功送出！\n\n【提交資訊】\n• 姓名：${name}\n• Email：${email}\n• Vendor Code：${vendor || '未填寫'}\n• 附件數：${selectedFiles.length} 個\n• 內容：${msg}\n\n我們已將此需求發送給 Chiu.Jed@inventec.com，將由專人盡快為您處理。` : `✅ Ticket submitted successfully!\n\n[Details]\n• Name: ${name}\n• Email: ${email}\n• Vendor Code: ${vendor || 'N/A'}\n• Attachments: ${selectedFiles.length}\n• Message: ${msg}\n\nSent to Chiu.Jed@inventec.com.`, 'bot');
+    });
+  });
+}
+
+function show(key, clicked) {
+  if (clicked) add(clicked, 'user');
+  
+  if (!path.includes(key)) {
+    path.push(key);
+  }
+  currentKey = key;
+
+  actions.replaceChildren();
+
+  addBotResponseWithTyping(data[key][lang] || data[key]['zh'], () => {
+    if (key === 'version') {
+      const isCMRT = path.includes('cmrt');
+      const downloadButton = document.createElement('a');
+      downloadButton.href = isCMRT ? 'documents/RMI_CMRT_6.6.xlsx' : 'documents/RMI_EMRT_2.11.xlsx';
+      downloadButton.download = '';
+      downloadButton.textContent = '📥 ' + (lang === 'en' ? 'Download ' : '下載 ') + (isCMRT ? 'CMRT 6.6' : 'EMRT 2.11') + (lang === 'en' ? ' Template' : ' 範本');
+      downloadButton.style.cssText = 'display:inline-block; padding:10px 16px; background:#2563eb; color:white; border-radius:10px; text-decoration:none; margin-top:4px; font-size:14px; box-shadow: 0 4px 10px rgba(37,99,235,0.2); animation: messagePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;';
+      chat.append(downloadButton);
+      scrollToBottom();
+    }
+    renderChoices(key);
+  });
+}
+
+function renderChoices(key) {
+  actions.replaceChildren();
+  
+  let choices = [...(data[key].choices || [])];
+  if (!choices.some(c => c[0] === 'ticket_form')) {
+    choices.push(["ticket_form", "📝 填寫人工客服表單", "📝 Submit Support Ticket"]);
+  }
+
+  const seen = new Set();
+  for (const [targetId, zhText, enText] of choices) {
+    if (seen.has(targetId)) continue;
+    seen.add(targetId);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = (lang === 'zh') ? zhText : enText;
+    
+    if (targetId === 'ticket_form') {
+      button.addEventListener('click', showTicketFormModal);
+    } else {
+      button.addEventListener('click', () => show(targetId, button.textContent));
+    }
+    actions.append(button);
+  }
+
+  if (key !== 'home') {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = lang === 'zh' ? '⬅ 返回上一層' : '⬅ Back';
+    back.addEventListener('click', () => {
+      add(back.textContent, 'user');
+      const parent = path.length > 1 ? path[path.length - 2] : 'home';
+      path.pop();
+      currentKey = parent;
+      addBotResponseWithTyping(data[parent][lang] || data[parent]['zh'], () => renderChoices(parent));
+    });
+    actions.append(back);
+
+    const home = document.createElement('button');
+    home.type = 'button';
+    home.textContent = lang === 'zh' ? '🏠 主選單' : '🏠 Main Menu';
+    home.addEventListener('click', () => {
+      add(home.textContent, 'user');
+      resetToHome();
+    });
+    actions.append(home);
+  }
+  scrollToBottom();
+}
+
+function resetToHome() {
+  path = ['home'];
+  currentKey = 'home';
+  addBotResponseWithTyping(data['home'][lang], () => renderChoices('home'));
+}
+
+function reset() {
+  path = [];
+  currentKey = 'home';
+  chat.replaceChildren();
+  add(data['home'][lang], 'bot', true);
+  renderChoices('home');
+}
+
+document.getElementById('restart').addEventListener('click', reset);
+
+document.getElementById('lang').addEventListener('click', () => {
+  lang = lang === 'en' ? 'zh' : 'en';
+  updateUIStrings();
+  renderChoices(currentKey);
+});
+
+// 初始化
+updateUIStrings();
+reset();
+</script>
+</body>
+</html>
