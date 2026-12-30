@@ -458,7 +458,7 @@ function showTicketFormModal() {
     <textarea id="f-msg" rows="3" placeholder="${lang === 'zh' ? '請詳細描述您的問題或需求... *' : 'Describe your issue in detail... *'}"></textarea>
     
     <div class="file-notice">
-      📎 <b>貼心提醒：</b>點擊「開啟 Outlook 寄信」後將自動開啟您的 Outlook 郵件軟體，並填好收件人與預設格式。屆時您可直接在 Outlook 中<b>自由夾帶 Excel 報表或佐證檔案</b>後寄出！
+      📎 <b>貼心提醒：</b>點擊「開啟 Outlook 寄信」後將透過系統引導開啟您的郵件軟體，並自動填好收件人與預設格式。屆時您可直接在 Outlook 中<b>自由夾帶 Excel 報表或佐證檔案</b>後寄出！
     </div>
 
     <div class="form-actions">
@@ -498,9 +498,8 @@ function showTicketFormModal() {
     overlay.remove();
     isModalOpen = false;
 
-    // 組合郵件主旨與您指定的 HTML 結構純文字格式
-    const subject = encodeURIComponent(`🔔 您有一則新的 CMRT / EMRT 客服表單提交 (${name})`);
-    
+    // 組合郵件主旨與您指定的格式
+    const subject = `🔔 您有一則新的 CMRT / EMRT 客服表單提交 (${name})`;
     const bodyText = 
 `🔔 您有一則新的 CMRT / EMRT 客服表單提交
 --------------------------------------------------
@@ -515,12 +514,17 @@ ${msg}
 --------------------------------------------------
 此郵件由 CMRT / EMRT 智慧客服系統自動發送，請直接回覆此信與使用者聯繫。`;
 
-    const mailtoLink = `mailto:Chiu.Jed@inventec.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+    const mailtoLink = `mailto:Chiu.Jed@inventec.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
 
-    // 呼叫 Outlook
-    window.location.href = mailtoLink;
+    // 🚀 使用建立隱藏超連結並模擬點擊的方式，確保瀏覽器確實觸發郵件軟體
+    const triggerLink = document.createElement('a');
+    triggerLink.href = mailtoLink;
+    triggerLink.style.display = 'none';
+    document.body.appendChild(triggerLink);
+    triggerLink.click();
+    document.body.removeChild(triggerLink);
 
-    add(lang === 'zh' ? `✅ 已為您啟動 Outlook 郵件草稿！\n\n收件人已設定為 Chiu.Jed@inventec.com，並已帶入您的表單內容與排版。您可以在 Outlook 視窗中直接夾帶檔案並送出。` : `✅ Outlook draft generated successfully!`, 'bot');
+    add(lang === 'zh' ? `✅ 已為您觸發 Outlook 郵件草稿！\n\n收件人已設定為 Chiu.Jed@inventec.com，並已帶入您的表單內容與排版。您可以在彈出的 Outlook 視窗中直接夾帶檔案並送出。` : `✅ Outlook draft triggered successfully!`, 'bot');
   });
 }
 
