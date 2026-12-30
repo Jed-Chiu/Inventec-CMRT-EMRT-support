@@ -193,9 +193,9 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
 }
 
 .form-actions { display: flex; gap: 10px; margin-top: 6px; }
-.form-actions button { flex: 1; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; }
+.form-actions button, .form-actions a { flex: 1; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 .btn-submit { background: #2563eb; color: white; border: none; }
-.btn-submit:hover { background: #1d4ed8; }
+.btn-submit:hover { background: #1d4ed8; color: white; }
 .btn-cancel { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
 .btn-cancel:hover { background: #e2e8f0; color: #0f172a; }
 
@@ -447,7 +447,7 @@ function addBotResponseWithTyping(text, callback) {
 }
 
 /* ==========================================================================
-   【全螢幕彈出式表單 Modal (整合 Outlook 呼叫與檔案夾帶提醒)】
+   【全螢幕彈出式表單 Modal (點擊後直接產生標準 mailto 超連結按鈕)】
    ========================================================================== */
 function showTicketFormModal() {
   if (isModalOpen) return;
@@ -465,12 +465,12 @@ function showTicketFormModal() {
     <input type="text" id="f-vendor" placeholder="${lang === 'zh' ? '供應商代碼 (Vendor Code)' : 'Vendor Code'}" />
     <textarea id="f-msg" rows="3" placeholder="${lang === 'zh' ? '請詳細描述您的問題或需求... *' : 'Describe your issue in detail... *'}"></textarea>
     
-    <div class="file-notice">
-      📎 <b>貼心提醒：</b>點擊「開啟 Outlook 寄信」後將自動引導開啟您的郵件軟體，並填好收件人與指定排版格式。屆時您可直接在彈出的 Outlook 視窗中<b>自由夾帶 Excel 報表或佐證檔案</b>後寄出！
+    <div class="file-notice" id="notice-box">
+      📎 <b>操作說明：</b>填寫完上方資料並點擊下方按鈕後，會直接產生一個<b>「開啟 Outlook 郵件草稿」</b>的真實按鈕。點擊它即可瞬間開啟 Outlook，並自動帶入收件人與完整格式！
     </div>
 
-    <div class="form-actions">
-      <button type="button" class="btn-submit" id="form-submit-btn">${lang === 'zh' ? '📧 開啟 Outlook 寄信' : '📧 Open Outlook to Send'}</button>
+    <div class="form-actions" id="form-actions-area">
+      <button type="button" class="btn-submit" id="form-generate-btn">${lang === 'zh' ? '🚀 產生 Outlook 郵件草稿' : '🚀 Generate Outlook Draft'}</button>
       <button type="button" class="btn-cancel" id="form-cancel-btn">${lang === 'zh' ? '取消' : 'Cancel'}</button>
     </div>
   `;
@@ -492,7 +492,8 @@ function showTicketFormModal() {
     add(lang === 'zh' ? '已取消表單填寫。' : 'Form cancelled.', 'bot');
   });
 
-  formModal.querySelector('#form-submit-btn').addEventListener('click', () => {
+  // 點擊後動態將按鈕轉換為真實的 <a> 標籤 mailto 連結，完美繞過瀏覽器封鎖
+  formModal.querySelector('#form-generate-btn').addEventListener('click', () => {
     const name = formModal.querySelector('#f-name').value.trim();
     const email = formModal.querySelector('#f-email').value.trim();
     const vendor = formModal.querySelector('#f-vendor').value.trim();
@@ -503,10 +504,6 @@ function showTicketFormModal() {
       return;
     }
 
-    overlay.remove();
-    isModalOpen = false;
-
-    // 組合郵件主旨與您指定的精美 HTML 結構純文字格式
     const subject = `🔔 您有一則新的 CMRT / EMRT 客服表單提交 (${name})`;
     const bodyText = 
 `🔔 您有一則新的 CMRT / EMRT 客服表單提交
@@ -524,15 +521,32 @@ ${msg}
 
     const mailtoLink = `mailto:Chiu.Jed@inventec.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
 
-    // 建立隱藏超連結並模擬點擊，確保瀏覽器確實觸發 Outlook
-    const triggerLink = document.createElement('a');
-    triggerLink.href = mailtoLink;
-    triggerLink.style.display = 'none';
-    document.body.appendChild(triggerLink);
-    triggerLink.click();
-    document.body.removeChild(triggerLink);
+    // 將按鈕區域替換為可以直接點擊的真實超連結，確保 100% 成功叫出 Outlook 且可自由夾帶檔案
+    const actionsArea = formModal.querySelector('#form-actions-area');
+    actionsArea.innerHTML = `
+      <a href="${mailtoLink}" class="btn-submit" id="final-outlook-link" style="background:#16a34a;">
+        📧 點我立即開啟 Outlook 寄信 (含夾帶檔案)
+      </a>
+      <button type="button" class="btn-cancel" id="form-done-btn">${lang === 'zh' ? '完成並關閉' : 'Done & Close'}</button>
+    `;
 
-    add(lang === 'zh' ? `✅ 已為您觸發 Outlook 郵件草稿！\n\n收件人已設定為 Chiu.Jed@inventec.com，並已帶入您的表單內容與排版格式。您可以在彈出的 Outlook 視窗中直接夾帶檔案並送出。` : `✅ Outlook draft triggered successfully!`, 'bot');
+    formModal.querySelector('#notice-box').innerHTML = `
+      🎉 <b>準備就緒！</b> 請點擊上方綠色按鈕開啟 Outlook。開啟後您即可在 Outlook 視窗中<b>自由夾帶 Excel 報表或佐證檔案</b>並寄出！
+    `;
+
+    formModal.querySelector('#final-outlook-link').addEventListener('click', () => {
+      setTimeout(() => {
+        overlay.remove();
+        isModalOpen = false;
+        add(lang === 'zh' ? `✅ 已成功觸發 Outlook 郵件草稿！\n\n收件人已設定為 Chiu.Jed@inventec.com，並已帶入您的表單內容。您可以在 Outlook 中夾帶檔案後送出。` : `✅ Outlook draft opened!`, 'bot');
+      }, 500);
+    });
+
+    formModal.querySelector('#form-done-btn').addEventListener('click', () => {
+      overlay.remove();
+      isModalOpen = false;
+      add(lang === 'zh' ? `已完成表單操作。` : `Form completed.`, 'bot');
+    });
   });
 }
 
