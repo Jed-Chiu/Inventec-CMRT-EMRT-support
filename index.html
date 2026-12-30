@@ -4,101 +4,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CMRT / EMRT 智慧客服助手</title>
+<title>CMRT / EMRT 智慧合規客服中心</title>
 
-<!-- 引入 EmailJS SDK -->
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/emailjs.min.js"></script>
+<!-- 引入 EmailJS 郵件寄送外掛套件與初始化設定 -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="text/javascript">
   (function() {
-    emailjs.init("JXGOWhhx7Te1Sn0gy"); // Public Key
+    emailjs.init({
+      publicKey: "JXGOWhhx7Te1Sn0gy",
+    });
   })();
 </script>
 
 <style>
 :root { 
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif; 
-  color: #1e293b; 
-  background: radial-gradient(circle at top right, #f8fafc, #e2e8f0);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+  color: #0f172a; 
+  background: radial-gradient(circle at top right, #1e293b, #090d16);
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
 body { display: flex; align-items: center; justify-content: center; padding: 16px; }
 
-/* 主卡片：高質感毛玻璃與科技感陰影 */
+/* 主卡片：高階科技感 SaaS 介面外觀 */
 .app { 
   width: 100%; 
-  max-width: 680px; 
+  max-width: 760px; 
   height: 100%; 
-  max-height: 850px; 
-  background: rgba(255, 255, 255, 0.95); 
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  max-height: 900px; 
+  background: rgba(255, 255, 255, 0.98); 
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 20px; 
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15), 0 0 1px 1px rgba(255, 255, 255, 0.6) inset; 
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.5) inset; 
   display: flex; 
   flex-direction: column; 
   overflow: hidden; 
 }
 
-/* Header 科技感漸層 */
+/* 頂部科技感 Header */
 header { 
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); 
+  background: linear-gradient(135deg, #090d16 0%, #1e293b 100%); 
   color: white; 
-  padding: 16px 22px; 
+  padding: 20px 26px; 
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   position: relative;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .header-top { display: flex; justify-content: space-between; align-items: center; }
-h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
-header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.4px; display: flex; align-items: center; gap: 10px; }
+header p { font-size: 12px; margin: 0; color: #94a3b8; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; }
 
-/* 線上狀態燈 */
+/* 脈動呼吸燈 */
 .status-dot {
   width: 8px;
   height: 8px;
-  background-color: #22c55e;
+  background-color: #10b981;
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 8px #22c55e;
-  animation: pulse 2s infinite;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulseGlow 2s infinite;
 }
-@keyframes pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+@keyframes pulseGlow {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 /* 對話區域 */
 .chat { 
   flex: 1; 
   overflow-y: auto; 
-  padding: 20px; 
+  padding: 24px; 
   display: flex; 
   flex-direction: column; 
-  gap: 14px; 
+  gap: 16px; 
   background: #f8fafc;
 }
 
 /* 訊息彈出動畫 */
 .msg { 
-  max-width: 88%; 
-  padding: 13px 16px; 
-  border-radius: 16px; 
+  max-width: 85%; 
+  padding: 13px 18px; 
+  border-radius: 14px; 
   white-space: pre-line; 
   line-height: 1.6; 
   font-size: 14.5px; 
-  animation: messagePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-  transform-origin: bottom left;
+  animation: messageSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
 }
-.user { transform-origin: bottom right; }
-@keyframes messagePop {
-  0% { opacity: 0; transform: scale(0.8) translateY(12px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
+@keyframes messageSlideIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .bot { 
@@ -116,18 +116,17 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
 }
 
-/* 打字中三點跳動動畫 */
+/* 打字中動態指標 */
 .typing-indicator {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 12px 16px;
+  gap: 5px;
+  padding: 14px 18px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  border-radius: 14px;
   border-top-left-radius: 4px;
   align-self: flex-start;
-  animation: messagePop 0.5s ease forwards;
 }
 .typing-dot {
   width: 6px;
@@ -144,78 +143,99 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
 }
 
 /* ==========================================================================
-   【全螢幕彈出式表單 Modal 樣式】
+   【高質感彈出式表單 Modal 樣式】
    ========================================================================== */
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(6px);
+  background: rgba(9, 13, 22, 0.6);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 9999;
   padding: 20px;
-  animation: fadeIn 0.2s ease forwards;
+  animation: fadeInModal 0.2s ease forwards;
 }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
 
 .ticket-form-modal {
   background: #ffffff;
   border: 1px solid rgba(226, 232, 240, 0.8);
   border-radius: 20px;
-  padding: 24px;
+  padding: 30px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
-  animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  gap: 14px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   width: 100%;
   max-width: 520px;
+  animation: scaleUpModal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-@keyframes modalPop {
-  0% { opacity: 0; transform: scale(0.9) translateY(20px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
+@keyframes scaleUpModal {
+  from { opacity: 0; transform: scale(0.92) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-.ticket-form-modal h3 { margin: 0 0 4px; font-size: 17px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+.ticket-form-modal h3 { margin: 0 0 2px; font-size: 17px; color: #0f172a; display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .ticket-form-modal input, .ticket-form-modal textarea {
   width: 100%;
-  padding: 11px 14px;
+  padding: 11px 15px;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   font: inherit;
   font-size: 14px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: all 0.2s;
+  background: #f8fafc;
 }
-.ticket-form-modal input:focus, .ticket-form-modal textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+.ticket-form-modal input:focus, .ticket-form-modal textarea:focus { border-color: #2563eb; background: #ffffff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
 
-.file-notice {
-  font-size: 12.5px;
-  color: #2563eb;
-  background: #eff6ff;
-  padding: 10px 14px;
+.file-upload-box {
+  border: 2px dashed #cbd5e1;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+  background: #f8fafc;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: #64748b;
+  transition: all 0.2s;
+}
+.file-upload-box:hover { border-color: #2563eb; color: #2563eb; background: #f1f5f9; }
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 110px;
+  overflow-y: auto;
+}
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 6px 12px;
   border-radius: 8px;
-  border: 1px solid #bfdbfe;
-  line-height: 1.5;
+  font-size: 12.5px;
+  color: #334155;
 }
-
+.file-item button { background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold; padding: 0; box-shadow: none; }
 .form-actions { display: flex; gap: 10px; margin-top: 6px; }
-.form-actions button { flex: 1; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; }
-.btn-submit { background: #2563eb; color: white; border: none; }
+.form-actions button { flex: 1; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; }
+.btn-submit { background: #2563eb; color: white; border: none; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
 .btn-submit:hover { background: #1d4ed8; }
 .btn-cancel { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
 .btn-cancel:hover { background: #e2e8f0; color: #0f172a; }
 
-/* 選項按鈕區 */
+/* 選項按鈕區（升級為高質感卡片風） */
 .actions { 
-  padding: 10px 20px; 
+  padding: 14px 24px; 
   background: #ffffff;
   border-top: 1px solid #e2e8f0; 
   display: grid; 
   grid-template-columns: 1fr 1fr; 
-  gap: 8px; 
+  gap: 10px; 
   flex-shrink: 0; 
 }
 button { 
@@ -225,19 +245,19 @@ button {
   border: 1px solid #cbd5e1; 
   background: #ffffff; 
   color: #334155; 
-  padding: 9px 14px; 
+  padding: 11px 16px; 
   text-align: left; 
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 1px 2px rgba(0,0,0,0.02);
 }
 button:hover, button:focus-visible { 
-  background: #f1f5f9; 
+  background: #f8fafc; 
   border-color: #2563eb;
   color: #2563eb;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1);
   outline: none;
 }
 
@@ -246,7 +266,7 @@ button:hover, button:focus-visible {
   display: flex; 
   justify-content: space-between; 
   align-items: center; 
-  padding: 8px 20px; 
+  padding: 10px 24px; 
   border-top: 1px solid #f1f5f9; 
   gap: 10px; 
   flex-shrink: 0; 
@@ -256,12 +276,14 @@ button:hover, button:focus-visible {
   font-size: 12px; 
   border-color: #e2e8f0; 
   color: #64748b; 
-  padding: 5px 10px; 
+  padding: 6px 12px; 
   text-align: center; 
   border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
 }
 .bottom button:hover { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; transform: none; box-shadow: none; }
-.note { font-size: 11px; color: #94a3b8; }
+.note { font-size: 11.5px; color: #64748b; }
 
 /* 語言切換按鈕 */
 .lang { 
@@ -269,12 +291,13 @@ button:hover, button:focus-visible {
   color: white; 
   border: 1px solid rgba(255, 255, 255, 0.2); 
   font-size: 12px; 
-  padding: 5px 10px; 
-  border-radius: 6px;
+  padding: 6px 12px; 
+  border-radius: 8px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.2s;
+  box-shadow: none;
 }
-.lang:hover { background: rgba(255, 255, 255, 0.2); color: white; transform: none; box-shadow: none; border-color: rgba(255,255,255,0.4); }
+.lang:hover { background: rgba(255, 255, 255, 0.2); color: white; border-color: rgba(255,255,255,0.4); transform: none; box-shadow: none; }
 
 @media(max-width: 480px) {
   .actions { grid-template-columns: 1fr; }
@@ -287,15 +310,14 @@ button:hover, button:focus-visible {
 <main class="app">
   <header>
     <div class="header-top">
-      <h1 id="ui-title">🤖 CMRT / EMRT 智慧客服</h1>
+      <h1 id="ui-title">🤖 CMRT / EMRT 智慧合規客服中心</h1>
       <button id="lang" class="lang" type="button">English</button>
     </div>
-    <p id="ui-subtitle"><span class="status-dot"></span> Responsible Minerals Reporting Support System</p>
+    <p id="ui-subtitle"><span class="status-dot"></span> System Operational &bull; Responsible Minerals Reporting Support</p>
   </header>
   
   <section class="chat" id="chat" aria-live="polite" aria-label="對話紀錄"></section>
   
-  <!-- 選項按鈕區 -->
   <section class="actions" id="actions" aria-label="選擇問題"></section>
 
   <div class="bottom">
@@ -305,9 +327,6 @@ button:hover, button:focus-visible {
 </main>
 
 <script>
-/* ==========================================================================
-   【知識庫資料與選單結構】
-   ========================================================================== */
 const data = {
   "home": {
     "zh": "您好！歡迎使用 CMRT / EMRT 提交客服助手。\n請選擇您需要協助的項目：",
@@ -405,9 +424,6 @@ const data = {
   }
 };
 
-/* ==========================================================================
-   【System Core Logic (EmailJS Integration Restored)】
-   ========================================================================== */
 let lang = 'zh'; 
 let path = [];
 let currentKey = 'home';
@@ -420,8 +436,8 @@ function scrollToBottom() {
 }
 
 function updateUIStrings() {
-  document.getElementById('ui-title').textContent = lang === 'en' ? '🤖 CMRT / EMRT Support' : '🤖 CMRT / EMRT 客服助手';
-  document.getElementById('ui-subtitle').innerHTML = `<span class="status-dot"></span> ` + (lang === 'en' ? 'Responsible Minerals Reporting Support System' : 'Responsible Minerals Reporting Support System');
+  document.getElementById('ui-title').textContent = lang === 'en' ? '🤖 CMRT / EMRT Compliance Hub' : '🤖 CMRT / EMRT 智慧合規客服中心';
+  document.getElementById('ui-subtitle').innerHTML = `<span class="status-dot"></span> ` + (lang === 'en' ? 'System Operational • Responsible Minerals Reporting Support' : '系統運行中 • 負責任礦產供應鏈合規支援');
   document.getElementById('ui-note').textContent = lang === 'en' ? 'This tool provides general guidance; actual requirements are subject to customer notices.' : '此工具提供一般引導，實際要求以客戶通知為準。';
   document.getElementById('restart').textContent = lang === 'en' ? '↻ Restart' : '↻ 重新開始';
   document.getElementById('lang').textContent = lang === 'en' ? '繁體中文' : 'English';
@@ -452,12 +468,9 @@ function addBotResponseWithTyping(text, callback) {
     scrollToBottom();
     if (callback) callback();
     scrollToBottom();
-  }, 500);
+  }, 450);
 }
 
-/* ==========================================================================
-   【全螢幕彈出式表單 Modal (EmailJS 寄信)】
-   ========================================================================== */
 function showTicketFormModal() {
   if (isModalOpen) return;
   isModalOpen = true;
@@ -474,12 +487,14 @@ function showTicketFormModal() {
     <input type="text" id="f-vendor" placeholder="${lang === 'zh' ? '供應商代碼 (Vendor Code)' : 'Vendor Code'}" />
     <textarea id="f-msg" rows="3" placeholder="${lang === 'zh' ? '請詳細描述您的問題或需求... *' : 'Describe your issue in detail... *'}"></textarea>
     
-    <div class="file-notice">
-      ✉️ <b>系統提示：</b>點擊送出後將直接透過 EmailJS 傳送訊息至管理員信箱（Chiu.Jed@inventec.com）。
+    <div class="file-upload-box" id="file-drop-area">
+      📎 ${lang === 'zh' ? '點擊此處附加檔案 (最多 5 個)' : 'Click to attach files (Max 5)'}
+      <input type="file" id="f-files" multiple style="display:none;" />
     </div>
+    <div class="file-list" id="file-list-container"></div>
 
     <div class="form-actions">
-      <button type="button" class="btn-submit" id="form-submit-btn">${lang === 'zh' ? '📤 確認送出' : '📤 Submit'}</button>
+      <button type="button" class="btn-submit" id="form-submit-btn">${lang === 'zh' ? '🚀 確認送出' : '🚀 Submit'}</button>
       <button type="button" class="btn-cancel" id="form-cancel-btn">${lang === 'zh' ? '取消' : 'Cancel'}</button>
     </div>
   `;
@@ -494,6 +509,42 @@ function showTicketFormModal() {
       add(lang === 'zh' ? '已取消表單填寫。' : 'Form cancelled.', 'bot');
     }
   });
+
+  let selectedFiles = [];
+  const fileInput = formModal.querySelector('#f-files');
+  const fileContainer = formModal.querySelector('#file-list-container');
+
+  formModal.querySelector('#file-drop-area').addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', (e) => {
+    const files = Array.from(e.target.files);
+    for (let file of files) {
+      if (selectedFiles.length >= 5) {
+        alert(lang === 'zh' ? '最多只能附加 5 個檔案！' : 'Maximum 5 files allowed!');
+        break;
+      }
+      selectedFiles.push(file);
+    }
+    renderFileList();
+    fileInput.value = ''; 
+  });
+
+  function renderFileList() {
+    fileContainer.innerHTML = '';
+    selectedFiles.forEach((file, index) => {
+      const item = document.createElement('div');
+      item.className = 'file-item';
+      item.innerHTML = `
+        <span>📄 ${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>
+        <button type="button" data-index="${index}">❌</button>
+      `;
+      item.querySelector('button').addEventListener('click', () => {
+        selectedFiles.splice(index, 1);
+        renderFileList();
+      });
+      fileContainer.append(item);
+    });
+  }
 
   formModal.querySelector('#form-cancel-btn').addEventListener('click', () => {
     overlay.remove();
@@ -512,25 +563,25 @@ function showTicketFormModal() {
       return;
     }
 
-    const submitBtn = formModal.querySelector('#form-submit-btn');
-    submitBtn.disabled = true;
-    submitBtn.textContent = lang === 'zh' ? '⏳ 寄送中...' : '⏳ Sending...';
+    overlay.remove();
+    isModalOpen = false;
 
-    // 呼叫 EmailJS
-    emailjs.send("service_1102", "template_ppgb0xf", {
-      from_name: name,
-      from_email: email,
-      vendor_code: vendor || '未填寫',
-      message: msg
-    }).then(() => {
-      overlay.remove();
-      isModalOpen = false;
-      add(lang === 'zh' ? `✅ 您的客服表單已成功送出！\n\n我們已將您的問題順利寄至 Chiu.Jed@inventec.com，將會盡快與您聯繫。` : `✅ Your support ticket has been sent successfully!`, 'bot');
-    }, (error) => {
-      console.error('EmailJS Error:', error);
-      alert(lang === 'zh' ? '寄送失敗，請稍後再試或直接發信至 Chiu.Jed@inventec.com' : 'Failed to send, please try again.');
-      submitBtn.disabled = false;
-      submitBtn.textContent = lang === 'zh' ? '📤 確認送出' : '📤 Submit';
+    addBotResponseWithTyping(lang === 'zh' ? `⏳ 正在將您的表單發送至 Chiu.Jed@inventec.com...` : `⏳ Sending your ticket...`, () => {
+      
+      // 🚀 透過 EmailJS 真正發送郵件
+      emailjs.send('service_1102', 'template_ppgb0xf', {
+        from_name: name,
+        from_email: email,
+        vendor_code: vendor || '未填寫',
+        message: msg
+      })
+      .then(() => {
+        add(lang === 'zh' ? `✅ 表單已成功送出並寄達 Chiu.Jed@inventec.com！\n\n我們將由專人盡快為您處理。` : `✅ Ticket sent successfully to Chiu.Jed@inventec.com!`, 'bot');
+      }, (error) => {
+        console.error('FAILED...', error);
+        add(lang === 'zh' ? `❌ 寄信失敗，請稍後再試或直接發信至 Chiu.Jed@inventec.com` : `❌ Failed to send email.`, 'bot');
+      });
+
     });
   });
 }
@@ -552,7 +603,7 @@ function show(key, clicked) {
       downloadButton.href = isCMRT ? 'documents/RMI_CMRT_6.6.xlsx' : 'documents/RMI_EMRT_2.11.xlsx';
       downloadButton.download = '';
       downloadButton.textContent = '📥 ' + (lang === 'en' ? 'Download ' : '下載 ') + (isCMRT ? 'CMRT 6.6' : 'EMRT 2.11') + (lang === 'en' ? ' Template' : ' 範本');
-      downloadButton.style.cssText = 'display:inline-block; padding:10px 16px; background:#2563eb; color:white; border-radius:10px; text-decoration:none; margin-top:4px; font-size:14px; box-shadow: 0 4px 10px rgba(37,99,235,0.2); animation: messagePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;';
+      downloadButton.style.cssText = 'display:inline-block; padding:10px 16px; background:#2563eb; color:white; border-radius:10px; text-decoration:none; margin-top:6px; font-size:14px; box-shadow: 0 4px 12px rgba(37,99,235,0.25);';
       chat.append(downloadButton);
       scrollToBottom();
     }
@@ -632,7 +683,6 @@ document.getElementById('lang').addEventListener('click', () => {
   renderChoices(currentKey);
 });
 
-// 初始化
 updateUIStrings();
 reset();
 </script>
