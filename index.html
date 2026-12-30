@@ -583,6 +583,7 @@ function show(key, clicked) {
     if (key === 'version') {
       const isCMRT = path.includes('cmrt');
       const downloadButton = document.createElement('a');
+      // 修正後的正確資料夾路徑與檔名對應
       downloadButton.href = isCMRT ? 'documents/RMI_CMRT_6.6.xlsx' : 'documents/RMI_EMRT_2.11.xlsx';
       downloadButton.download = '';
       downloadButton.textContent = '📥 ' + (lang === 'en' ? 'Download ' : '下載 ') + (isCMRT ? 'CMRT 6.6' : 'EMRT 2.11') + (lang === 'en' ? ' Template' : ' 範本');
