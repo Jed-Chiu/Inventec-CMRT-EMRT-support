@@ -6,16 +6,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CMRT / EMRT 智慧合規客服中心</title>
 
-<!-- 引入 EmailJS 郵件寄送外掛套件與初始化設定 -->
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script type="text/javascript">
-  (function() {
-    emailjs.init({
-      publicKey: "JXGOWhhx7Te1Sn0gy",
-    });
-  })();
-</script>
-
 <style>
 :root { 
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
@@ -191,36 +181,16 @@ header p { font-size: 12px; margin: 0; color: #94a3b8; letter-spacing: 0.3px; di
 }
 .ticket-form-modal input:focus, .ticket-form-modal textarea:focus { border-color: #2563eb; background: #ffffff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
 
-.file-upload-box {
-  border: 2px dashed #cbd5e1;
-  padding: 14px;
-  border-radius: 10px;
-  text-align: center;
-  background: #f8fafc;
-  cursor: pointer;
-  font-size: 13.5px;
-  color: #64748b;
-  transition: all 0.2s;
-}
-.file-upload-box:hover { border-color: #2563eb; color: #2563eb; background: #f1f5f9; }
-.file-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 110px;
-  overflow-y: auto;
-}
-.file-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #f1f5f9;
-  padding: 6px 12px;
-  border-radius: 8px;
+.file-notice {
   font-size: 12.5px;
-  color: #334155;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #bfdbfe;
+  line-height: 1.5;
 }
-.file-item button { background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold; padding: 0; box-shadow: none; }
+
 .form-actions { display: flex; gap: 10px; margin-top: 6px; }
 .form-actions button { flex: 1; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; }
 .btn-submit { background: #2563eb; color: white; border: none; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
@@ -228,7 +198,7 @@ header p { font-size: 12px; margin: 0; color: #94a3b8; letter-spacing: 0.3px; di
 .btn-cancel { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
 .btn-cancel:hover { background: #e2e8f0; color: #0f172a; }
 
-/* 選項按鈕區（升級為高質感卡片風） */
+/* 選項按鈕區 */
 .actions { 
   padding: 14px 24px; 
   background: #ffffff;
@@ -487,14 +457,12 @@ function showTicketFormModal() {
     <input type="text" id="f-vendor" placeholder="${lang === 'zh' ? '供應商代碼 (Vendor Code)' : 'Vendor Code'}" />
     <textarea id="f-msg" rows="3" placeholder="${lang === 'zh' ? '請詳細描述您的問題或需求... *' : 'Describe your issue in detail... *'}"></textarea>
     
-    <div class="file-upload-box" id="file-drop-area">
-      📎 ${lang === 'zh' ? '點擊此處附加檔案 (最多 5 個)' : 'Click to attach files (Max 5)'}
-      <input type="file" id="f-files" multiple style="display:none;" />
+    <div class="file-notice">
+      📎 <b>貼心提醒：</b>點擊「開啟 Outlook 寄信」後將自動開啟您的 Outlook 郵件軟體，並填好收件人與預設格式。屆時您可直接在 Outlook 中<b>自由夾帶 Excel 報表或佐證檔案</b>後寄出！
     </div>
-    <div class="file-list" id="file-list-container"></div>
 
     <div class="form-actions">
-      <button type="button" class="btn-submit" id="form-submit-btn">${lang === 'zh' ? '🚀 確認送出' : '🚀 Submit'}</button>
+      <button type="button" class="btn-submit" id="form-submit-btn">${lang === 'zh' ? '📧 開啟 Outlook 寄信' : '📧 Open Outlook to Send'}</button>
       <button type="button" class="btn-cancel" id="form-cancel-btn">${lang === 'zh' ? '取消' : 'Cancel'}</button>
     </div>
   `;
@@ -509,42 +477,6 @@ function showTicketFormModal() {
       add(lang === 'zh' ? '已取消表單填寫。' : 'Form cancelled.', 'bot');
     }
   });
-
-  let selectedFiles = [];
-  const fileInput = formModal.querySelector('#f-files');
-  const fileContainer = formModal.querySelector('#file-list-container');
-
-  formModal.querySelector('#file-drop-area').addEventListener('click', () => fileInput.click());
-
-  fileInput.addEventListener('change', (e) => {
-    const files = Array.from(e.target.files);
-    for (let file of files) {
-      if (selectedFiles.length >= 5) {
-        alert(lang === 'zh' ? '最多只能附加 5 個檔案！' : 'Maximum 5 files allowed!');
-        break;
-      }
-      selectedFiles.push(file);
-    }
-    renderFileList();
-    fileInput.value = ''; 
-  });
-
-  function renderFileList() {
-    fileContainer.innerHTML = '';
-    selectedFiles.forEach((file, index) => {
-      const item = document.createElement('div');
-      item.className = 'file-item';
-      item.innerHTML = `
-        <span>📄 ${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>
-        <button type="button" data-index="${index}">❌</button>
-      `;
-      item.querySelector('button').addEventListener('click', () => {
-        selectedFiles.splice(index, 1);
-        renderFileList();
-      });
-      fileContainer.append(item);
-    });
-  }
 
   formModal.querySelector('#form-cancel-btn').addEventListener('click', () => {
     overlay.remove();
@@ -566,23 +498,29 @@ function showTicketFormModal() {
     overlay.remove();
     isModalOpen = false;
 
-    addBotResponseWithTyping(lang === 'zh' ? `⏳ 正在將您的表單發送至 Chiu.Jed@inventec.com...` : `⏳ Sending your ticket...`, () => {
-      
-      // 🚀 透過 EmailJS 真正發送郵件
-      emailjs.send('service_1102', 'template_ppgb0xf', {
-        from_name: name,
-        from_email: email,
-        vendor_code: vendor || '未填寫',
-        message: msg
-      })
-      .then(() => {
-        add(lang === 'zh' ? `✅ 表單已成功送出並寄達 Chiu.Jed@inventec.com！\n\n我們將由專人盡快為您處理。` : `✅ Ticket sent successfully to Chiu.Jed@inventec.com!`, 'bot');
-      }, (error) => {
-        console.error('FAILED...', error);
-        add(lang === 'zh' ? `❌ 寄信失敗，請稍後再試或直接發信至 Chiu.Jed@inventec.com` : `❌ Failed to send email.`, 'bot');
-      });
+    // 組合郵件主旨與您指定的 HTML 結構純文字格式
+    const subject = encodeURIComponent(`🔔 您有一則新的 CMRT / EMRT 客服表單提交 (${name})`);
+    
+    const bodyText = 
+`🔔 您有一則新的 CMRT / EMRT 客服表單提交
+--------------------------------------------------
+請參考以下使用者提交的詳細資訊：
 
-    });
+• 姓名： ${name}
+• 信箱： ${email}
+• 供應商代碼： ${vendor || '未填寫'}
+
+💬 問題內容：
+${msg}
+--------------------------------------------------
+此郵件由 CMRT / EMRT 智慧客服系統自動發送，請直接回覆此信與使用者聯繫。`;
+
+    const mailtoLink = `mailto:Chiu.Jed@inventec.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+
+    // 呼叫 Outlook
+    window.location.href = mailtoLink;
+
+    add(lang === 'zh' ? `✅ 已為您啟動 Outlook 郵件草稿！\n\n收件人已設定為 Chiu.Jed@inventec.com，並已帶入您的表單內容與排版。您可以在 Outlook 視窗中直接夾帶檔案並送出。` : `✅ Outlook draft generated successfully!`, 'bot');
   });
 }
 
