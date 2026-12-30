@@ -5,6 +5,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CMRT / EMRT 智慧客服助手</title>
+
+<!-- 引入 EmailJS SDK -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/emailjs.min.js"></script>
+<script type="text/javascript">
+  (function() {
+    emailjs.init("JXGOWhhx7Te1Sn0gy"); // Public Key
+  })();
+</script>
+
 <style>
 :root { 
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif; 
@@ -74,7 +83,7 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
   background: #f8fafc;
 }
 
-/* iPhone 風格訊息彈出動畫 */
+/* 訊息彈出動畫 */
 .msg { 
   max-width: 88%; 
   padding: 13px 16px; 
@@ -107,7 +116,7 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
 }
 
-/* iPhone 打字中三點跳動動畫 */
+/* 打字中三點跳動動畫 */
 .typing-indicator {
   display: inline-flex;
   align-items: center;
@@ -193,9 +202,9 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
 }
 
 .form-actions { display: flex; gap: 10px; margin-top: 6px; }
-.form-actions button, .form-actions a { flex: 1; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.form-actions button { flex: 1; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; }
 .btn-submit { background: #2563eb; color: white; border: none; }
-.btn-submit:hover { background: #1d4ed8; color: white; }
+.btn-submit:hover { background: #1d4ed8; }
 .btn-cancel { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
 .btn-cancel:hover { background: #e2e8f0; color: #0f172a; }
 
@@ -397,7 +406,7 @@ const data = {
 };
 
 /* ==========================================================================
-   【System Core Logic】
+   【System Core Logic (EmailJS Integration Restored)】
    ========================================================================== */
 let lang = 'zh'; 
 let path = [];
@@ -447,7 +456,7 @@ function addBotResponseWithTyping(text, callback) {
 }
 
 /* ==========================================================================
-   【全螢幕彈出式表單 Modal (點擊後直接產生標準 mailto 超連結按鈕)】
+   【全螢幕彈出式表單 Modal (EmailJS 寄信)】
    ========================================================================== */
 function showTicketFormModal() {
   if (isModalOpen) return;
@@ -465,12 +474,12 @@ function showTicketFormModal() {
     <input type="text" id="f-vendor" placeholder="${lang === 'zh' ? '供應商代碼 (Vendor Code)' : 'Vendor Code'}" />
     <textarea id="f-msg" rows="3" placeholder="${lang === 'zh' ? '請詳細描述您的問題或需求... *' : 'Describe your issue in detail... *'}"></textarea>
     
-    <div class="file-notice" id="notice-box">
-      📎 <b>操作說明：</b>填寫完上方資料並點擊下方按鈕後，會直接產生一個<b>「開啟 Outlook 郵件草稿」</b>的真實按鈕。點擊它即可瞬間開啟 Outlook，並自動帶入收件人與完整格式！
+    <div class="file-notice">
+      ✉️ <b>系統提示：</b>點擊送出後將直接透過 EmailJS 傳送訊息至管理員信箱（Chiu.Jed@inventec.com）。
     </div>
 
-    <div class="form-actions" id="form-actions-area">
-      <button type="button" class="btn-submit" id="form-generate-btn">${lang === 'zh' ? '🚀 產生 Outlook 郵件草稿' : '🚀 Generate Outlook Draft'}</button>
+    <div class="form-actions">
+      <button type="button" class="btn-submit" id="form-submit-btn">${lang === 'zh' ? '📤 確認送出' : '📤 Submit'}</button>
       <button type="button" class="btn-cancel" id="form-cancel-btn">${lang === 'zh' ? '取消' : 'Cancel'}</button>
     </div>
   `;
@@ -492,8 +501,7 @@ function showTicketFormModal() {
     add(lang === 'zh' ? '已取消表單填寫。' : 'Form cancelled.', 'bot');
   });
 
-  // 點擊後動態將按鈕轉換為真實的 <a> 標籤 mailto 連結，完美繞過瀏覽器封鎖
-  formModal.querySelector('#form-generate-btn').addEventListener('click', () => {
+  formModal.querySelector('#form-submit-btn').addEventListener('click', () => {
     const name = formModal.querySelector('#f-name').value.trim();
     const email = formModal.querySelector('#f-email').value.trim();
     const vendor = formModal.querySelector('#f-vendor').value.trim();
@@ -504,48 +512,25 @@ function showTicketFormModal() {
       return;
     }
 
-    const subject = `🔔 您有一則新的 CMRT / EMRT 客服表單提交 (${name})`;
-    const bodyText = 
-`🔔 您有一則新的 CMRT / EMRT 客服表單提交
---------------------------------------------------
-請參考以下使用者提交的詳細資訊：
+    const submitBtn = formModal.querySelector('#form-submit-btn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = lang === 'zh' ? '⏳ 寄送中...' : '⏳ Sending...';
 
-• 姓名： ${name}
-• 信箱： ${email}
-• 供應商代碼： ${vendor || '未填寫'}
-
-💬 問題內容：
-${msg}
---------------------------------------------------
-此郵件由 CMRT / EMRT 智慧客服系統自動發送，請直接回覆此信與使用者聯繫。`;
-
-    const mailtoLink = `mailto:Chiu.Jed@inventec.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-
-    // 將按鈕區域替換為可以直接點擊的真實超連結，確保 100% 成功叫出 Outlook 且可自由夾帶檔案
-    const actionsArea = formModal.querySelector('#form-actions-area');
-    actionsArea.innerHTML = `
-      <a href="${mailtoLink}" class="btn-submit" id="final-outlook-link" style="background:#16a34a;">
-        📧 點我立即開啟 Outlook 寄信 (含夾帶檔案)
-      </a>
-      <button type="button" class="btn-cancel" id="form-done-btn">${lang === 'zh' ? '完成並關閉' : 'Done & Close'}</button>
-    `;
-
-    formModal.querySelector('#notice-box').innerHTML = `
-      🎉 <b>準備就緒！</b> 請點擊上方綠色按鈕開啟 Outlook。開啟後您即可在 Outlook 視窗中<b>自由夾帶 Excel 報表或佐證檔案</b>並寄出！
-    `;
-
-    formModal.querySelector('#final-outlook-link').addEventListener('click', () => {
-      setTimeout(() => {
-        overlay.remove();
-        isModalOpen = false;
-        add(lang === 'zh' ? `✅ 已成功觸發 Outlook 郵件草稿！\n\n收件人已設定為 Chiu.Jed@inventec.com，並已帶入您的表單內容。您可以在 Outlook 中夾帶檔案後送出。` : `✅ Outlook draft opened!`, 'bot');
-      }, 500);
-    });
-
-    formModal.querySelector('#form-done-btn').addEventListener('click', () => {
+    // 呼叫 EmailJS
+    emailjs.send("service_1102", "template_ppgb0xf", {
+      from_name: name,
+      from_email: email,
+      vendor_code: vendor || '未填寫',
+      message: msg
+    }).then(() => {
       overlay.remove();
       isModalOpen = false;
-      add(lang === 'zh' ? `已完成表單操作。` : `Form completed.`, 'bot');
+      add(lang === 'zh' ? `✅ 您的客服表單已成功送出！\n\n我們已將您的問題順利寄至 Chiu.Jed@inventec.com，將會盡快與您聯繫。` : `✅ Your support ticket has been sent successfully!`, 'bot');
+    }, (error) => {
+      console.error('EmailJS Error:', error);
+      alert(lang === 'zh' ? '寄送失敗，請稍後再試或直接發信至 Chiu.Jed@inventec.com' : 'Failed to send, please try again.');
+      submitBtn.disabled = false;
+      submitBtn.textContent = lang === 'zh' ? '📤 確認送出' : '📤 Submit';
     });
   });
 }
