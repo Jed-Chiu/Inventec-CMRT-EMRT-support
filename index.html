@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CMRT / EMRT 智慧客服助手</title>
 <style>
+/* 📝 白話解說：設定整張網頁的基本字型、顏色與漂亮的背景漸層 */
 :root { 
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif; 
   color: #1e293b; 
@@ -15,7 +16,7 @@
 html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
 body { display: flex; align-items: center; justify-content: center; padding: 16px; }
 
-/* 主卡片：高質感毛玻璃與科技感陰影 */
+/* 📝 白話解說：主聊天框的外觀，做出像 iPhone 般的圓角、高質感毛玻璃與立體陰影 */
 .app { 
   width: 100%; 
   max-width: 680px; 
@@ -31,7 +32,7 @@ body { display: flex; align-items: center; justify-content: center; padding: 16p
   overflow: hidden; 
 }
 
-/* Header 科技感漸層 */
+/* 📝 白話解說：頂部標題列，使用有科技感的深藍色漸層背景 */
 header { 
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); 
   color: white; 
@@ -47,7 +48,7 @@ header {
 h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
 header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
 
-/* 線上狀態燈 */
+/* 📝 白話解說：標題旁邊會呼吸的綠色線上狀態小燈圈 */
 .status-dot {
   width: 8px;
   height: 8px;
@@ -63,7 +64,7 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
   100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
-/* 對話區域 */
+/* 📝 白話解說：中間對話訊息滾動區塊 */
 .chat { 
   flex: 1; 
   overflow-y: auto; 
@@ -74,7 +75,7 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
   background: #f8fafc;
 }
 
-/* iPhone 風格訊息彈出動畫 */
+/* 📝 白話解說：對話框彈出時的放大動畫特效 */
 .msg { 
   max-width: 88%; 
   padding: 13px 16px; 
@@ -92,6 +93,7 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+/* 📝 白話解說：機器人與使用者對話框的顏色區隔（機器人白色、使用者藍色漸層） */
 .bot { 
   align-self: flex-start; 
   background: #ffffff; 
@@ -107,7 +109,7 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
 }
 
-/* iPhone 打字中三點跳動動畫 */
+/* 📝 白話解說：機器人正在打字時的三個跳動小圓點動畫 */
 .typing-indicator {
   display: inline-flex;
   align-items: center;
@@ -137,6 +139,7 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
 /* ==========================================================================
    【全螢幕彈出式表單 Modal 樣式】
    ========================================================================== */
+/* 📝 白話解說：點擊人工客服後跳出的半透明暗色背景遮罩 */
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
@@ -151,6 +154,7 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
+/* 📝 白話解說：彈出填寫表單的白色主卡片視窗 */
 .ticket-form-modal {
   background: #ffffff;
   border: 1px solid rgba(226, 232, 240, 0.8);
@@ -181,6 +185,8 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
   transition: border-color 0.2s;
 }
 .ticket-form-modal input:focus, .ticket-form-modal textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+
+/* 📝 白話解說：表單中的檔案拖曳上傳虛線框 */
 .file-upload-box {
   border: 2px dashed #cbd5e1;
   padding: 12px;
@@ -218,7 +224,7 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
 .btn-cancel { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
 .btn-cancel:hover { background: #e2e8f0; color: #0f172a; }
 
-/* 選項按鈕區 */
+/* 📝 白話解說：下方選項按鈕區的網格排版 */
 .actions { 
   padding: 10px 20px; 
   background: #ffffff;
@@ -251,7 +257,7 @@ button:hover, button:focus-visible {
   outline: none;
 }
 
-/* 底部功能列 */
+/* 📝 白話解說：最底部的版權宣告與重新開始按鈕列 */
 .bottom { 
   display: flex; 
   justify-content: space-between; 
@@ -273,7 +279,7 @@ button:hover, button:focus-visible {
 .bottom button:hover { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; transform: none; box-shadow: none; }
 .note { font-size: 11px; color: #94a3b8; }
 
-/* 語言切換按鈕 */
+/* 📝 白話解說：右上角的中文/英文語言切換按鈕 */
 .lang { 
   background: rgba(255, 255, 255, 0.1); 
   color: white; 
@@ -316,7 +322,8 @@ button:hover, button:focus-visible {
 
 <script>
 /* ==========================================================================
-   【知識庫資料與選單結構】
+   【📝 白話解說：機器人的大腦（知識庫與問答內容設定）】
+   這裡記錄了所有選單的文字、問題選項以及中英文對照內容。
    ========================================================================== */
 const data = {
   "home": {
@@ -416,7 +423,7 @@ const data = {
 };
 
 /* ==========================================================================
-   【System Core Logic】
+   【📝 白話解說：網頁核心運作邏輯（控制對話、按鈕與語言切換）】
    ========================================================================== */
 let lang = 'zh'; 
 let path = [];
@@ -429,6 +436,7 @@ function scrollToBottom() {
   chat.scrollTop = chat.scrollHeight;
 }
 
+// 📝 白話解說：隨時更新畫面上各個按鈕和標題的語言（中文或英文）
 function updateUIStrings() {
   document.getElementById('ui-title').textContent = lang === 'en' ? '🤖 CMRT / EMRT Support' : '🤖 CMRT / EMRT 客服助手';
   document.getElementById('ui-subtitle').innerHTML = `<span class="status-dot"></span> ` + (lang === 'en' ? 'Responsible Minerals Reporting Support System' : 'Responsible Minerals Reporting Support System');
@@ -449,6 +457,7 @@ function add(text, type, isHtml = false) {
   scrollToBottom();
 }
 
+// 📝 白話解說：模擬機器人正在思考並打字的動態效果
 function addBotResponseWithTyping(text, callback) {
   const typingEl = document.createElement('div');
   typingEl.className = 'typing-indicator';
@@ -466,7 +475,7 @@ function addBotResponseWithTyping(text, callback) {
 }
 
 /* ==========================================================================
-   【全螢幕彈出式表單 Modal】
+   【📝 白話解說：人工客服表單快顯視窗（Modal）功能】
    ========================================================================== */
 function showTicketFormModal() {
   if (isModalOpen) return;
@@ -569,6 +578,7 @@ function showTicketFormModal() {
   });
 }
 
+// 📝 白話解說：當使用者點擊某個選項時，機器人回答對應的內容，並自動產生對應的 Excel 下載按鈕
 function show(key, clicked) {
   if (clicked) add(clicked, 'user');
   
@@ -583,7 +593,7 @@ function show(key, clicked) {
     if (key === 'version') {
       const isCMRT = path.includes('cmrt');
       const downloadButton = document.createElement('a');
-      // 修正後的正確資料夾路徑與檔名對應
+      // 📝 白話解說：這裡指定了下載 Excel 範本的正確資料夾路徑，對應您在 GitHub 建立的 documents 資料夾
       downloadButton.href = isCMRT ? 'documents/RMI_CMRT_6.6.xlsx' : 'documents/RMI_EMRT_2.11.xlsx';
       downloadButton.download = '';
       downloadButton.textContent = '📥 ' + (lang === 'en' ? 'Download ' : '下載 ') + (isCMRT ? 'CMRT 6.6' : 'EMRT 2.11') + (lang === 'en' ? ' Template' : ' 範本');
@@ -667,7 +677,7 @@ document.getElementById('lang').addEventListener('click', () => {
   renderChoices(currentKey);
 });
 
-// 初始化
+// 📝 白話解說：網頁剛打開時自動執行的初始化設定
 updateUIStrings();
 reset();
 </script>
