@@ -4,9 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CMRT / EMRT 智慧客服助手</title>
+<title>CMRT / EMRT 智慧客服與合規支援中心</title>
 
-<!-- 📝 引入 EmailJS 郵件寄送外掛套件與初始化設定 -->
+<!-- 引入 EmailJS 郵件寄送外掛套件與初始化設定 -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="text/javascript">
   (function() {
@@ -17,125 +17,113 @@
 </script>
 
 <style>
-/* 📝 白話解說：設定整張網頁的基本字型、顏色與漂亮的背景漸層 */
 :root { 
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif; 
-  color: #1e293b; 
-  background: radial-gradient(circle at top right, #f8fafc, #e2e8f0);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+  color: #0f172a; 
+  background: #f1f5f9;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
-body { display: flex; align-items: center; justify-content: center; padding: 16px; }
+body { display: flex; align-items: center; justify-content: center; padding: 20px; }
 
-/* 📝 白話解說：主聊天框的外觀，做出像 iPhone 般的圓角、高質感毛玻璃與立體陰影 */
+/* 主卡片：企業級高質感設計 */
 .app { 
   width: 100%; 
-  max-width: 680px; 
+  max-width: 720px; 
   height: 100%; 
-  max-height: 850px; 
-  background: rgba(255, 255, 255, 0.95); 
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 20px; 
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15), 0 0 1px 1px rgba(255, 255, 255, 0.6) inset; 
+  max-height: 880px; 
+  background: #ffffff; 
+  border: 1px solid #e2e8f0;
+  border-radius: 16px; 
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.08); 
   display: flex; 
   flex-direction: column; 
   overflow: hidden; 
 }
 
-/* 📝 白話解說：頂部標題列，使用有科技感的深藍色漸層背景 */
+/* 企業風格 Header */
 header { 
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); 
+  background: #0f172a; 
   color: white; 
-  padding: 16px 22px; 
+  padding: 18px 24px; 
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   position: relative;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid #1e293b;
 }
 .header-top { display: flex; justify-content: space-between; align-items: center; }
-h1 { font-size: 18px; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
-header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
+h1 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+header p { font-size: 12px; margin: 0; color: #94a3b8; letter-spacing: 0.2px; }
 
-/* 📝 白話解說：標題旁邊會呼吸的綠色線上狀態小燈圈 */
+/* 線上狀態燈 */
 .status-dot {
   width: 8px;
   height: 8px;
-  background-color: #22c55e;
+  background-color: #10b981;
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 8px #22c55e;
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
 }
 
-/* 📝 白話解說：中間對話訊息滾動區塊 */
+/* 對話區域 */
 .chat { 
   flex: 1; 
   overflow-y: auto; 
-  padding: 20px; 
+  padding: 24px; 
   display: flex; 
   flex-direction: column; 
-  gap: 14px; 
+  gap: 16px; 
   background: #f8fafc;
 }
 
-/* 📝 白話解說：對話框彈出時的放大動畫特效 */
+/* 訊息彈出動畫 */
 .msg { 
-  max-width: 88%; 
-  padding: 13px 16px; 
-  border-radius: 16px; 
+  max-width: 85%; 
+  padding: 12px 18px; 
+  border-radius: 12px; 
   white-space: pre-line; 
   line-height: 1.6; 
-  font-size: 14.5px; 
-  animation: messagePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-  transform-origin: bottom left;
+  font-size: 14px; 
+  animation: fadeInMsg 0.25s ease forwards;
 }
-.user { transform-origin: bottom right; }
-@keyframes messagePop {
-  0% { opacity: 0; transform: scale(0.8) translateY(12px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
+@keyframes fadeInMsg {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* 📝 白話解說：機器人與使用者對話框的顏色區隔（機器人白色、使用者藍色漸層） */
 .bot { 
   align-self: flex-start; 
   background: #ffffff; 
-  color: #1e293b;
+  color: #334155;
   border: 1px solid #e2e8f0;
-  border-top-left-radius: 4px;
+  border-top-left-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 }
 .user { 
   align-self: flex-end; 
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); 
+  background: #2563eb; 
   color: white; 
-  border-top-right-radius: 4px;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  border-top-right-radius: 2px;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.15);
 }
 
-/* 📝 白話解說：機器人正在打字時的三個跳動小圓點動畫 */
+/* 打字中動畫 */
 .typing-indicator {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 12px 16px;
+  padding: 12px 18px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  border-top-left-radius: 4px;
+  border-radius: 12px;
+  border-top-left-radius: 2px;
   align-self: flex-start;
-  animation: messagePop 0.5s ease forwards;
 }
 .typing-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   background: #94a3b8;
   border-radius: 50%;
   animation: typingBounce 1.4s infinite ease-in-out both;
@@ -148,70 +136,60 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
 }
 
 /* ==========================================================================
-   【全螢幕彈出式表單 Modal 樣式】
+   【專業表單 Modal 樣式】
    ========================================================================== */
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 9999;
   padding: 20px;
-  animation: fadeIn 0.2s ease forwards;
 }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
 .ticket-form-modal {
   background: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  border-radius: 20px;
-  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
-  animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  gap: 14px;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
   width: 100%;
-  max-width: 520px;
+  max-width: 500px;
 }
-@keyframes modalPop {
-  0% { opacity: 0; transform: scale(0.9) translateY(20px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.ticket-form-modal h3 { margin: 0 0 4px; font-size: 17px; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+.ticket-form-modal h3 { margin: 0 0 2px; font-size: 16px; color: #0f172a; display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .ticket-form-modal input, .ticket-form-modal textarea {
   width: 100%;
-  padding: 11px 14px;
+  padding: 10px 14px;
   border: 1px solid #cbd5e1;
-  border-radius: 10px;
+  border-radius: 8px;
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 .ticket-form-modal input:focus, .ticket-form-modal textarea:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
-
 .file-upload-box {
-  border: 2px dashed #cbd5e1;
+  border: 1.5px dashed #cbd5e1;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   text-align: center;
   background: #f8fafc;
   cursor: pointer;
-  font-size: 13.5px;
+  font-size: 13px;
   color: #64748b;
-  transition: all 0.2s;
+  transition: all 0.15s;
 }
 .file-upload-box:hover { border-color: #2563eb; color: #2563eb; background: #f1f5f9; }
 .file-list {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-height: 110px;
+  max-height: 100px;
   overflow-y: auto;
 }
 .file-item {
@@ -219,86 +197,84 @@ header p { font-size: 12px; margin: 0; opacity: 0.8; letter-spacing: 0.2px; }
   justify-content: space-between;
   align-items: center;
   background: #f1f5f9;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
   color: #334155;
 }
 .file-item button { background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold; padding: 0; box-shadow: none; }
-.form-actions { display: flex; gap: 10px; margin-top: 6px; }
-.form-actions button { flex: 1; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; }
+.form-actions { display: flex; gap: 10px; margin-top: 4px; }
+.form-actions button { flex: 1; padding: 10px; border-radius: 8px; font-size: 13.5px; font-weight: 500; cursor: pointer; text-align: center; }
 .btn-submit { background: #2563eb; color: white; border: none; }
 .btn-submit:hover { background: #1d4ed8; }
-.btn-cancel { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+.btn-cancel { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 .btn-cancel:hover { background: #e2e8f0; color: #0f172a; }
 
-/* 📝 白話解說：下方選項按鈕區的網格排版 */
+/* 選項按鈕區 */
 .actions { 
-  padding: 10px 20px; 
+  padding: 14px 24px; 
   background: #ffffff;
   border-top: 1px solid #e2e8f0; 
   display: grid; 
   grid-template-columns: 1fr 1fr; 
-  gap: 8px; 
+  gap: 10px; 
   flex-shrink: 0; 
 }
 button { 
   font: inherit; 
   cursor: pointer; 
-  border-radius: 12px; 
+  border-radius: 8px; 
   border: 1px solid #cbd5e1; 
   background: #ffffff; 
   color: #334155; 
-  padding: 9px 14px; 
+  padding: 10px 14px; 
   text-align: left; 
   font-size: 13px;
   font-weight: 500;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  transition: all 0.15s ease;
 }
 button:hover, button:focus-visible { 
-  background: #f1f5f9; 
+  background: #f8fafc; 
   border-color: #2563eb;
   color: #2563eb;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
   outline: none;
 }
 
-/* 📝 白話解說：最底部的版權宣告與重新開始按鈕列 */
+/* 底部功能列 */
 .bottom { 
   display: flex; 
   justify-content: space-between; 
   align-items: center; 
-  padding: 8px 20px; 
+  padding: 10px 24px; 
   border-top: 1px solid #f1f5f9; 
   gap: 10px; 
   flex-shrink: 0; 
-  background: #fafbfc; 
+  background: #f8fafc; 
 }
 .bottom button { 
   font-size: 12px; 
-  border-color: #e2e8f0; 
-  color: #64748b; 
+  border-color: #cbd5e1; 
+  color: #475569; 
   padding: 5px 10px; 
   text-align: center; 
-  border-radius: 8px;
+  border-radius: 6px;
+  background: #ffffff;
 }
-.bottom button:hover { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; transform: none; box-shadow: none; }
-.note { font-size: 11px; color: #94a3b8; }
+.bottom button:hover { background: #f1f5f9; color: #0f172a; border-color: #94a3b8; }
+.note { font-size: 11.5px; color: #64748b; }
 
-/* 📝 白話解說：右上角的中文/英文語言切換按鈕 */
+/* 語言切換按鈕 */
 .lang { 
-  background: rgba(255, 255, 255, 0.1); 
+  background: #1e293b; 
   color: white; 
-  border: 1px solid rgba(255, 255, 255, 0.2); 
+  border: 1px solid #334155; 
   font-size: 12px; 
-  padding: 5px 10px; 
+  padding: 5px 12px; 
   border-radius: 6px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.15s;
 }
-.lang:hover { background: rgba(255, 255, 255, 0.2); color: white; transform: none; box-shadow: none; border-color: rgba(255,255,255,0.4); }
+.lang:hover { background: #334155; color: white; border-color: #475569; }
 
 @media(max-width: 480px) {
   .actions { grid-template-columns: 1fr; }
@@ -311,7 +287,7 @@ button:hover, button:focus-visible {
 <main class="app">
   <header>
     <div class="header-top">
-      <h1 id="ui-title">🤖 CMRT / EMRT 智慧客服</h1>
+      <h1 id="ui-title">🤖 CMRT / EMRT 智慧客服與合規支援</h1>
       <button id="lang" class="lang" type="button">English</button>
     </div>
     <p id="ui-subtitle"><span class="status-dot"></span> Responsible Minerals Reporting Support System</p>
@@ -319,7 +295,6 @@ button:hover, button:focus-visible {
   
   <section class="chat" id="chat" aria-live="polite" aria-label="對話紀錄"></section>
   
-  <!-- 選項按鈕區 -->
   <section class="actions" id="actions" aria-label="選擇問題"></section>
 
   <div class="bottom">
@@ -329,9 +304,6 @@ button:hover, button:focus-visible {
 </main>
 
 <script>
-/* ==========================================================================
-   【📝 白話解說：機器人的大腦（知識庫與問答內容設定）】
-   ========================================================================== */
 const data = {
   "home": {
     "zh": "您好！歡迎使用 CMRT / EMRT 提交客服助手。\n請選擇您需要協助的項目：",
@@ -429,9 +401,6 @@ const data = {
   }
 };
 
-/* ==========================================================================
-   【📝 白話解說：網頁核心運作邏輯】
-   ========================================================================== */
 let lang = 'zh'; 
 let path = [];
 let currentKey = 'home';
@@ -444,8 +413,8 @@ function scrollToBottom() {
 }
 
 function updateUIStrings() {
-  document.getElementById('ui-title').textContent = lang === 'en' ? '🤖 CMRT / EMRT Support' : '🤖 CMRT / EMRT 客服助手';
-  document.getElementById('ui-subtitle').innerHTML = `<span class="status-dot"></span> ` + (lang === 'en' ? 'Responsible Minerals Reporting Support System' : 'Responsible Minerals Reporting Support System');
+  document.getElementById('ui-title').textContent = lang === 'en' ? '🤖 CMRT / EMRT Support Center' : '🤖 CMRT / EMRT 智慧客服與合規支援';
+  document.getElementById('ui-subtitleinnerHTML') = `<span class="status-dot"></span> ` + (lang === 'en' ? 'Responsible Minerals Reporting Support System' : 'Responsible Minerals Reporting Support System');
   document.getElementById('ui-note').textContent = lang === 'en' ? 'This tool provides general guidance; actual requirements are subject to customer notices.' : '此工具提供一般引導，實際要求以客戶通知為準。';
   document.getElementById('restart').textContent = lang === 'en' ? '↻ Restart' : '↻ 重新開始';
   document.getElementById('lang').textContent = lang === 'en' ? '繁體中文' : 'English';
@@ -476,12 +445,9 @@ function addBotResponseWithTyping(text, callback) {
     scrollToBottom();
     if (callback) callback();
     scrollToBottom();
-  }, 500);
+  }, 400);
 }
 
-/* ==========================================================================
-   【📝 白話解說：人工客服表單快顯視窗（含 EmailJS 真實寄信功能）】
-   ========================================================================== */
 function showTicketFormModal() {
   if (isModalOpen) return;
   isModalOpen = true;
@@ -496,7 +462,7 @@ function showTicketFormModal() {
     <input type="text" id="f-name" placeholder="${lang === 'zh' ? '您的姓名 (Name) *' : 'Your Name *'}" required />
     <input type="email" id="f-email" placeholder="${lang === 'zh' ? '電子信箱 (Email) *' : 'Email Address *'}" required />
     <input type="text" id="f-vendor" placeholder="${lang === 'zh' ? '供應商代碼 (Vendor Code)' : 'Vendor Code'}" />
-    <textarea id="f-msg" rows="4" placeholder="${lang === 'zh' ? '請詳細描述您的問題或需求... *' : 'Describe your issue in detail... *'}"></textarea>
+    <textarea id="f-msg" rows="3" placeholder="${lang === 'zh' ? '請詳細描述您的問題或需求... *' : 'Describe your issue in detail... *'}"></textarea>
     
     <div class="file-upload-box" id="file-drop-area">
       📎 ${lang === 'zh' ? '點擊此處附加檔案 (最多 5 個)' : 'Click to attach files (Max 5)'}
@@ -579,7 +545,7 @@ function showTicketFormModal() {
 
     addBotResponseWithTyping(lang === 'zh' ? `⏳ 正在將您的表單發送至 Chiu.Jed@inventec.com...` : `⏳ Sending your ticket...`, () => {
       
-      // 🚀 透過 EmailJS 真正發送郵件
+      // 透過 EmailJS 真正發送郵件
       emailjs.send('service_1102', 'template_ppgb0xf', {
         from_name: name,
         from_email: email,
@@ -614,7 +580,7 @@ function show(key, clicked) {
       downloadButton.href = isCMRT ? 'documents/RMI_CMRT_6.6.xlsx' : 'documents/RMI_EMRT_2.11.xlsx';
       downloadButton.download = '';
       downloadButton.textContent = '📥 ' + (lang === 'en' ? 'Download ' : '下載 ') + (isCMRT ? 'CMRT 6.6' : 'EMRT 2.11') + (lang === 'en' ? ' Template' : ' 範本');
-      downloadButton.style.cssText = 'display:inline-block; padding:10px 16px; background:#2563eb; color:white; border-radius:10px; text-decoration:none; margin-top:4px; font-size:14px; box-shadow: 0 4px 10px rgba(37,99,235,0.2); animation: messagePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;';
+      downloadButton.style.cssText = 'display:inline-block; padding:8px 14px; background:#2563eb; color:white; border-radius:8px; text-decoration:none; margin-top:4px; font-size:13.5px; box-shadow: 0 2px 4px rgba(37,99,235,0.15);';
       chat.append(downloadButton);
       scrollToBottom();
     }
