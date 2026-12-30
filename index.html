@@ -414,7 +414,7 @@ function scrollToBottom() {
 
 function updateUIStrings() {
   document.getElementById('ui-title').textContent = lang === 'en' ? '🤖 CMRT / EMRT Support Center' : '🤖 CMRT / EMRT 智慧客服與合規支援';
-  document.getElementById('ui-subtitleinnerHTML') = `<span class="status-dot"></span> ` + (lang === 'en' ? 'Responsible Minerals Reporting Support System' : 'Responsible Minerals Reporting Support System');
+  document.getElementById('ui-subtitle').innerHTML = `<span class="status-dot"></span> ` + (lang === 'en' ? 'Responsible Minerals Reporting Support System' : 'Responsible Minerals Reporting Support System');
   document.getElementById('ui-note').textContent = lang === 'en' ? 'This tool provides general guidance; actual requirements are subject to customer notices.' : '此工具提供一般引導，實際要求以客戶通知為準。';
   document.getElementById('restart').textContent = lang === 'en' ? '↻ Restart' : '↻ 重新開始';
   document.getElementById('lang').textContent = lang === 'en' ? '繁體中文' : 'English';
